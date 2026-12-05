@@ -23,6 +23,35 @@ def avisar(msg):
             print("ntfy falhou:", e)
 
 
+CALMOS = {"manha": ["sunrise clouds", "morning light forest", "praying hands", "light rays clouds", "dove flying", "sunrise field"],
+          "tarde": ["sunlight clouds", "praying hands", "wheat field sun", "light rays", "dove flying", "bible reading"],
+          "noite": ["candle flame", "starry sky", "moon clouds night", "candle light", "night sky stars", "praying hands candle"]}
+
+
+def videos_banco(periodo, pasta, rnd, n=2):
+    """2 vídeos curtos do Pixabay, sem gente (céu, vela, mãos orando...), que ainda não usamos."""
+    import longa
+    pasta.mkdir(parents=True, exist_ok=True)
+    usados = set(ler(EST / "pixabay_usados.json", [])); cands = []
+    for q in rnd.sample(CALMOS[periodo], len(CALMOS[periodo])):
+        for h in longa.pixabay("video", q, rnd.randint(1, 2))[:6]:
+            v = h["videos"].get("large") or h["videos"].get("medium") or {}
+            if h["id"] in usados or longa.PROIBIDO.search(h.get("tags", "")) or v.get("height", 0) < 1080 or h.get("duration", 0) < 5:
+                continue
+            if all(c["id"] != h["id"] for c in cands):
+                cands.append({"id": h["id"], "url": v["url"], "thumb": h["videos"]["medium"].get("thumbnail") or v.get("thumbnail")})
+        if len(cands) >= 8:
+            break
+    bons = longa.aprovar(cands[:8], pasta)   # o Gemini olha as miniaturas (sem quarto escuro, texto, coisa fora do tema)
+    achados = []
+    for c in bons[:n]:
+        arq = pasta / f"banco{len(achados)}.mp4"
+        longa.baixar(c["url"], arq); achados.append(str(arq)); usados.add(c["id"])
+    salvar(EST / "pixabay_usados.json", list(usados)[-3000:])
+    print("vídeos do banco:", len(achados))
+    return achados
+
+
 def um_short(periodo, data, publicar=True):
     saida = RAIZ / "saida" / f"{data}_{periodo}"; saida.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(f"{data}{periodo}")
@@ -37,6 +66,11 @@ def um_short(periodo, data, publicar=True):
         originais = gerador.criar(r, saida / "imagens")
     if not originais:
         raise RuntimeError("sem imagens hoje (Cloudflare) — o robô tenta de novo na próxima rodada")
+    if os.environ.get("PIXABAY_KEY"):   # mistura: até 2 vídeos reais do banco no meio das imagens
+        try:
+            r["_videos_banco"] = videos_banco(periodo, saida / "banco", rnd)
+        except Exception as e:
+            print("AVISO vídeos do banco:", e)
     video = render.montar(r, originais, saida / "voz.wav", saida / "trilha.wav", saida / "short.mp4",
                           saida / "tmp", semente=rnd.randint(0, 10 ** 6), em_ordem=True)
     capa_img = render.capa(r, originais[0], saida / "capa.jpg")

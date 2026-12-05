@@ -36,6 +36,7 @@ jobs:
       - name: Produzir
         env:
           SEGREDOS: ${{ secrets.SEGREDOS }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
           MODO: ${{ github.event.inputs.modo }}
         run: |
           eval "$(python3 -c "import json,os,shlex;d=json.loads(os.environ['SEGREDOS']);print('\n'.join(f'export {k}={shlex.quote(str(v))}' for k,v in d.items()))")"

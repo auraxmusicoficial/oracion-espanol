@@ -77,8 +77,13 @@ def pintar(desc, periodo, saida, semente=None):
 def conferir(arquivos):
     """Gemini olha as imagens e aponta as com defeito. Devolve os índices ruins (se o Gemini falhar, aceita todas)."""
     k = os.environ.get("GEMINI_KEY")
-    if not k or not arquivos:
+    if not arquivos:
         return []
+    if not k:   # sem Gemini: a Groq (Qwen) confere
+        import visao
+        return visao.escolher(arquivos, "These images are for a Christian prayer video. List ONLY images with SEVERE, obvious problems: "
+                              "a clearly deformed face, extra arms or heads, a badly mangled hand in the foreground, readable text, or "
+                              "frightening/inappropriate content. Small imperfections are fine; most images should pass.", modo="ruins")
     partes = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(Path(a).read_bytes()).decode()}} for a in arquivos]
     partes.append({"text": f"You are checking {len(arquivos)} images (in order, index 0..{len(arquivos) - 1}) for a Christian prayer video. "
                            "List ONLY the indexes of images with SEVERE, obvious problems a viewer would notice at once: a clearly deformed face, "
