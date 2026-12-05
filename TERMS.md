@@ -1,8 +1,8 @@
-# Términos de servicio — Oración Diaria
+# Términos de servicio — Oracion Diaria
 
 Última actualización: 5 de diciembre de 2026
 
-Esta aplicación es de uso exclusivo del propietario del canal de YouTube "Oración Diaria". Sirve para preparar,
+Esta aplicación es de uso exclusivo del propietario del canal de YouTube "Oracion Diaria". Sirve para preparar,
 subir y programar los videos del propio canal y responder comentarios en él, mediante la API oficial de YouTube.
 
 Al usar la aplicación, el propietario acepta también los Términos de servicio de YouTube
