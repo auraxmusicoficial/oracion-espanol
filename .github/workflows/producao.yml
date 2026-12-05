@@ -35,15 +35,11 @@ jobs:
           key: modelos-v1
       - name: Produzir
         env:
+          SEGREDOS: ${{ secrets.SEGREDOS }}
           MODO: ${{ github.event.inputs.modo }}
-          GROQ_KEY: ${{ secrets.GROQ_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: cd robo && python3 main.py $MODO
+        run: |
+          eval "$(python3 -c "import json,os,shlex;d=json.loads(os.environ['SEGREDOS']);print('\n'.join(f'export {k}={shlex.quote(str(v))}' for k,v in d.items()))")"
+          cd robo && python3 main.py $MODO
       - uses: actions/upload-artifact@v4
         if: always()
         with:
