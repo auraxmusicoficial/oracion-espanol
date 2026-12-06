@@ -177,9 +177,11 @@ def fundo_capa(saida):
     import base64
     if not (os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_API_TOKEN")):
         return None
-    prompt = ("photorealistic documentary photograph of a Latin American mother and her child praying together with closed eyes at a "
-              "simple wooden table near a sunny window, soft bright natural daylight, warm and hopeful, real skin texture, shallow depth "
-              "of field, the people on the upper half, calm space at the bottom, no text, no letters, not a painting")
+    prompt = ("photorealistic documentary photograph, ultra realistic: Jesus Christ (gentle face with Middle Eastern features, olive skin, "
+              "dark wavy hair to the shoulders, short dark beard, light cream tunic with a brown sash) sitting at a simple wooden family "
+              "table in a sunny Latin American home, praying with a mother and her husband, soft bright natural daylight, warm and hopeful, "
+              "real skin texture, shallow depth of field, people on the upper half, calm space at the bottom, no text, no letters, not a "
+              "painting, no halo ring. Jesus is always dignified, reverent and fully clothed in modest robes, gentle expression, no blood, no wounds, no crown of thorns")
     url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
     for tent in range(2):
         out = subprocess.run(["curl", "-sS", "--max-time", "150", url, "-H", f"Authorization: Bearer {os.environ['CF_API_TOKEN']}",

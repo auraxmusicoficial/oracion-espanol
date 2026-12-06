@@ -9,17 +9,23 @@ from ia import gerar
 
 MODELO = "@cf/black-forest-labs/flux-2-klein-4b"
 REF = RAIZ / "assets" / "referencia_jesus.jpg"
-JESUS = ("Jesus Christ (kind serene face, warm brown eyes, shoulder-length wavy brown hair, short neat beard, simple white robe)")
-# identidad de Abrazo del Padre (06/12/2026): "la fe en el día a día" — FOTO realista de la vida real latina, casi sin Jesús, luz de día
-ESTILO = ("photorealistic documentary photograph, real Latin American people, natural skin texture, candid moment, shot on a 50mm lens, "
-          "bright natural daylight, clean fresh colors, warm and hopeful, correct hands and faces, vertical 9:16 composition, no text, "
-          "no letters, no watermark, not a painting, not a drawing, not an illustration")
+JESUS = ("Jesus Christ (gentle face with Middle Eastern features, olive skin, dark wavy hair to the shoulders, short dark beard, "
+         "light cream tunic with a simple brown sash)")
+RESPEITO = ("Jesus is always dignified, reverent and fully clothed in modest robes; gestures are gentle and pastoral (a hand on the "
+            "shoulder, praying together, a blessing, a warm look); children appear only together with their parents or family; "
+            "no blood, no wounds, no crown of thorns, no romantic or ambiguous closeness, no bedrooms or beds, no lying down together")
+# identidad de Abrazo del Padre (06/12/2026): "Jesús en el día a día" — FOTO realista, Jesús junto a familias latinas, luz de día
+ESTILO = ("photorealistic documentary photograph, ultra realistic, real Latin American people and homes, natural skin texture, candid "
+          "moment, shot on a 35mm lens, bright natural daylight, clean fresh colors, warm and hopeful, correct hands and faces, vertical "
+          "9:16 composition, no text, no letters, no watermark, not a painting, not a drawing, not an illustration, no halo ring")
 LUZ = {"manha": "soft early morning daylight", "tarde": "bright afternoon daylight", "noite": "evening, warm home lights"}
-GUIA = """- Show REAL DAILY LIFE of Latin American families today, matching the prayer: a mother praying quietly in her kitchen, a worker leaving
-  home at dawn, a family praying around the dinner table, a grandmother holding a rosary by the window, a young person praying on a bus,
-  a father hugging his child, hands joined in prayer, a small church with people praying.
-- At most ONE scene shows JESUS (write the word JESUS), always realistic and gentle; all others are real people and places.
-- Scene 1 is a strong, emotional close-up of a real person praying (it becomes the thumbnail)."""
+GUIA = """- At least {n_j} scenes show JESUS (write the word JESUS in them) present in the DAILY LIFE of Latin American families today:
+  Jesus sitting at the family dinner table praying with them, Jesus standing beside a tired mother in a simple kitchen, Jesus walking
+  next to a worker on the street at dawn, Jesus blessing a grandmother on her porch, Jesus with a family in a small neighborhood church
+  — matching what the prayer says.
+- The other scenes: real Latin American daily life matching the theme (a family praying, a mother's hands, a neighborhood at sunrise).
+- Scene 1 is a warm, realistic medium close-up of Jesus in a real home looking kindly at the viewer (it becomes the thumbnail).
+- """ + RESPEITO + "."
 
 
 def disponivel():
@@ -49,7 +55,7 @@ Return JSON: {{"cenas": [{{"cena": "...", "inicio": "..."}}]}}"""
 
 def pintar(desc, periodo, saida, semente=None):
     tem_jesus = "jesus" in desc.lower()
-    prompt = f"{desc.replace('JESUS', JESUS).replace('Jesus', JESUS) if tem_jesus else desc}. {LUZ[periodo]}. {ESTILO}"
+    prompt = f"{desc.replace('JESUS', JESUS).replace('Jesus', JESUS) if tem_jesus else desc}. {LUZ[periodo]}. {ESTILO}" + (f". {RESPEITO}" if tem_jesus else "")
     campos = ["-F", f"prompt={prompt[:2000]}", "-F", "width=768", "-F", "height=1344"]
     if semente is not None:
         campos += ["-F", f"seed={semente}"]
@@ -83,11 +89,12 @@ def conferir(arquivos):
         import visao
         return visao.escolher(arquivos, "These images are for a Christian prayer video. List ONLY images with SEVERE, obvious problems: "
                               "a clearly deformed face, extra arms or heads, a badly mangled hand in the foreground, readable text, or "
-                              "frightening/inappropriate content. Small imperfections are fine; most images should pass.", modo="ruins")
+                              "frightening/inappropriate content, or Jesus shown in a disrespectful, romantic or ambiguous way, with blood or wounds. "
+                              "Small imperfections are fine; most images should pass.", modo="ruins")
     partes = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(Path(a).read_bytes()).decode()}} for a in arquivos]
     partes.append({"text": f"You are checking {len(arquivos)} images (in order, index 0..{len(arquivos) - 1}) for a Christian prayer video. "
                            "List ONLY the indexes of images with SEVERE, obvious problems a viewer would notice at once: a clearly deformed face, "
-                           "extra arms or heads, a badly mangled hand in the foreground, readable text or letters, or frightening/inappropriate content. "
+                           "extra arms or heads, a badly mangled hand in the foreground, readable text or letters, or frightening/inappropriate content, or Jesus shown in a disrespectful, romantic or ambiguous way, with blood or wounds. "
                            "Small imperfections are fine — most images should pass. "
                            'Return JSON only: {"ruins": [indexes]}'})
     corpo = {"contents": [{"role": "user", "parts": partes}],
