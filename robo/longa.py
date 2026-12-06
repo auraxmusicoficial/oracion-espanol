@@ -126,7 +126,10 @@ def roteiro(rnd):
         if i == 0:
             extra = "Di el nombre de la oración al comienzo y pide escribir en los comentarios el nombre de la persona y de quien quiere bendecir. "
         if i == len(SECOES) - 1:
-            extra = "Termina con Amén y pide compartir y suscribirse al canal. "
+            extra = ("Termina con Amén y pide compartir y suscribirse al canal. La ÚLTIMA frase debe invitar a la persona a seguir orando "
+                     "ahora con la próxima oración del canal, que aparece en la pantalla (ej.: 'y no te vayas todavía... la próxima oración ya "
+                     "está aquí en la pantalla, para seguir orando juntos'). NUNCA termines con 'adiós', 'hasta la próxima', 'hasta mañana' "
+                     "ni 'gracias por ver'. ")
         pedido = (base + f"\nEscribe AHORA solo la parte \"{sec}\" ({foco}). {extra}Continúa naturalmente desde donde quedó "
                   f"(final de la parte anterior: \"{anterior[-300:]}\"). Cita UN versículo con palabras propias y la referencia EN PALABRAS "
                   "(ej.: 'como dice el Salmo noventa y uno'), diferente de las partes anteriores. ESCRIBE ENTRE 230 Y 270 PALABRAS. "
