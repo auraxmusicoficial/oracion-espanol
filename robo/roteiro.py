@@ -5,16 +5,17 @@ from comum import EST, ler, salvar
 from ia import gerar
 
 # (nombre de la oración — es el título y lo que la gente busca, tema para la IA)
-ORACIONES = [("Oración de Sanidad", "sanidad y salud del cuerpo"), ("Oración de Liberación", "liberación de todo lo que oprime"),
-             ("Oración para Abrir Caminos", "puertas y caminos abiertos"), ("Oración por la Familia", "protección y unión de la familia"),
-             ("Oración de Protección", "protección de Dios en el día y en el camino"), ("Oración contra la Ansiedad", "ansiedad y paz en el corazón"),
-             ("Oración por la Economía", "provisión, deudas y milagro financiero"), ("Oración de Gratitud", "gratitud a Dios"),
-             ("Oración por los Hijos", "hijos y nietos"), ("Oración por el Matrimonio", "matrimonio y hogar"),
-             ("Oración del Perdón", "perdón y nuevo comienzo"), ("Oración de Consuelo", "duelo, dolor y consuelo"),
-             ("Oración de Fe", "fe que mueve montañas"), ("Oración por el Trabajo", "trabajo y empleo"),
-             ("Oración de Fortaleza", "fuerza para no rendirse"), ("Oración de Sabiduría", "sabiduría en las decisiones"),
-             ("Oración de Esperanza", "esperanza en días difíciles"), ("Oración contra el Miedo", "liberación del miedo"),
-             ("Oración del Amor de Dios", "el amor de Dios que abraza"), ("Oración por un Milagro", "un milagro en la vida")]
+ORACIONES = [("Oración por la Familia que Está Lejos", "familia separada por la distancia o la migración"),
+             ("Oración por el Trabajo de Cada Día", "trabajo duro, cansancio y provisión"), ("Oración por la Salud de Mis Padres", "salud de los padres mayores"),
+             ("Oración por Mis Hijos", "protección y camino de los hijos"), ("Oración para la Madre Cansada", "madres agotadas que cargan todo"),
+             ("Oración por las Deudas", "deudas, cuentas y provisión"), ("Oración por un Hogar en Paz", "peleas en casa y paz en el hogar"),
+             ("Oración de Protección en el Camino", "protección en la calle, el transporte y los viajes"), ("Oración por un Milagro", "un milagro urgente"),
+             ("Oración de Sanidad", "enfermedad y sanidad"), ("Oración por el Matrimonio", "matrimonio en crisis"),
+             ("Oración por los Abuelos", "abuelos y personas mayores"), ("Oración para Abrir Caminos", "puertas cerradas y nuevas oportunidades"),
+             ("Oración de Gratitud", "gratitud por lo sencillo"), ("Oración contra la Ansiedad", "ansiedad y preocupación"),
+             ("Oración por el Hijo que se Alejó", "un hijo alejado de casa o de Dios"), ("Oración por la Casa Propia", "el sueño de la casa propia"),
+             ("Oración por los Que Están Solos", "soledad y tristeza"), ("Oración Contra el Miedo", "miedo al futuro"),
+             ("Oración por un Nuevo Empleo", "desempleo y búsqueda de trabajo")]
 ORACOES = ORACIONES
 NOITE = [("Oración para Dormir en Paz", "sueño tranquilo y descanso"), ("Oración de la Noche", "entregar el día a Dios y descansar"),
          ("Oración para Calmar la Mente", "paz en la mente antes de dormir"), ("Oración de Protección Nocturna", "protección durante la noche")]
@@ -24,16 +25,16 @@ SISTEMA = """Escribes oraciones para el canal cristiano "Abrazo del Padre" (Shor
 Quien habla es un NARRADOR que ora por la persona (NUNCA hables como si fueras Jesús o Dios en primera persona).
 Tono: manso, acogedor, reverente; nunca agresivo, nunca promesas absolutas de sanidad o dinero, nada de miedo o culpa.
 Estructura:
-1) GANCHO en los primeros 3 segundos ligado a un MOMENTO DE LA RUTINA o a un DOLOR real de quien mira, cambiando en cada video
-   (ej.: "Antes de comenzar tu día, haz una pausa y ora conmigo...", "Antes de dormir esta noche, entrégale todo a Dios...",
-   "Si hoy despertaste con el corazón apretado, esta oración es para ti...", "Antes de salir de casa, cubre a tu familia con esta oración...").
-   Di el NOMBRE DE LA ORACIÓN en la primera o segunda frase. NO empieces con "Buenos días/Buenas tardes/Buenas noches";
+1) EMPIEZA con UN versículo corto dicho con tus palabras y con la referencia en palabras (máx. 20 palabras, ej.: "Isaías cuarenta y uno,
+   versículo diez dice: no temas, porque yo estoy contigo..."), y enseguida conéctalo con una SITUACIÓN REAL de la vida diaria de quien mira
+   (la madre cansada, el trabajador que sale de madrugada, la familia que está lejos...). Cambia el versículo y la situación en cada video.
+   Di el NOMBRE DE LA ORACIÓN en la segunda o tercera frase. NO empieces con "Buenos días/Buenas tardes/Buenas noches";
    un saludo del horario puede aparecer en medio, natural, y solo el del horario correcto ({saudacao}).
 2) invitación corta a escribir en los comentarios SU NOMBRE y el de quien quiere bendecir;
 3) la oración, hablando con Dios ("Señor...", "Padre..."), personal y realista (cansancio, preocupaciones, familia, trabajo),
    citando con palabras propias UN versículo (referencia EN PALABRAS, ej.: "como dice el Salmo veintitrés");
 4) "Amén";
-5) justo después del Amén: "Si recibes esta oración, escribe en los comentarios: '<FRASE>'" (la FRASE es corta, de 3 a 6 palabras,
+5) justo después del Amén: "Si esta oración tocó tu corazón, escribe en los comentarios: '<FRASE>'" (la FRASE es corta, de 3 a 6 palabras,
    ligada al tema, exactamente igual al campo frase_comentario); luego pide compartir con quien lo necesita y SUSCRIBIRSE al canal
    para recibir una oración cada día; la ÚLTIMA frase es de consuelo (ej.: "y recuerda: no estás caminando solo").
    NUNCA termines con "adiós", "hasta la próxima" ni "gracias por ver".
@@ -42,7 +43,7 @@ Frases cortas, con pausas (usa puntos suspensivos ... ). Sin emojis en el texto 
 
 def escolher_tema(periodo):
     usados = ler(EST / "temas_usados.json", [])
-    base = NOITE + [o for o in ORACIONES if "Miedo" in o[0] or "Ansiedad" in o[0] or "Consuelo" in o[0]] if periodo == "noite" else ORACIONES
+    base = NOITE + [o for o in ORACIONES if "Miedo" in o[0] or "Ansiedad" in o[0] or "Solos" in o[0]] if periodo == "noite" else ORACIONES
     livres = [o for o in base if o[0] not in usados[-14:]] or base
     nome, tema = random.choice(livres)
     salvar(EST / "temas_usados.json", (usados + [nome])[-60:])
@@ -57,7 +58,7 @@ def criar(periodo="manha", tema=None, palavras=(240, 280)):
 Escribe el texto HABLADO con {palavras[0]} a {palavras[1]} palabras (el video dura ~1min45 con voz pausada).
 NO repitas ninguna de estas aperturas recientes: {json.dumps(aberturas[-10:], ensure_ascii=False)}
 Responde solo en JSON (todo en español):
-{{"titulo": "título con promesa y emoción, de 5 a 9 palabras, que contenga el tipo de oración, al estilo: 'Antes de Dormir, Haz Esta Oración de Protección', 'Esta Oración es Para Quien Necesita Sanidad Hoy', 'Antes de Salir de Casa, Ora por tu Familia'",
+{{"titulo": "título emocional dirigido a una persona real, de 5 a 10 palabras, que contenga el tipo de oración, al estilo: 'Para la Madre Cansada: Esta Oración es Para Ti', 'Si Tu Familia Está Lejos, Haz Esta Oración Hoy', 'Para Quien Sale a Trabajar de Madrugada: Oración de Protección'",
  "frase_comentario": "frase corta de 3 a 6 palabras que la persona escribirá en los comentarios, ligada al tema, ej.: 'Señor, guía mis pasos', 'Recibo tu sanidad, amén'",
  "versiculo_ref": "SOLO con números, ej.: Salmos 23:1 o Filipenses 4:7 (aparece escrito en la pantalla)",
  "frase_tela": "la idea del versículo en hasta 12 palabras, con tus palabras",
@@ -85,7 +86,7 @@ Responde solo en JSON (todo en español):
             problemas.append("al final pide suscribirse al canal")
         fc = (r.get("frase_comentario") or "").lower().strip(" '\"“”.")
         if not fc or fc[:12] not in txt[-600:]:
-            problemas.append("falta: después del Amén, 'Si recibes esta oración, escribe en los comentarios:' con la frase_comentario")
+            problemas.append("falta: después del Amén, 'Si esta oración tocó tu corazón, escribe en los comentarios:' con la frase_comentario")
         if not problemas:
             break
         pedido += "\nATENCIÓN, rehazlo: " + "; ".join(problemas) + "."

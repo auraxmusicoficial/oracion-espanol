@@ -9,13 +9,17 @@ from ia import gerar
 
 MODELO = "@cf/black-forest-labs/flux-2-klein-4b"
 REF = RAIZ / "assets" / "referencia_jesus.jpg"
-JESUS = ("Jesus Christ (kind serene face, warm brown eyes, shoulder-length wavy brown hair, short neat beard, "
-         "white linen robe with a beige mantle)")
-ESTILO = ("cinematic biblical painting, realistic oil painting style, soft warm light, gentle volumetric light rays, peaceful and "
-          "reverent mood, rich detail, natural correct hands and faces, vertical 9:16 composition, no text, no letters, no "
-          "signature, no watermark, no halo ring, no modern objects")
-LUZ = {"manha": "early morning golden sunrise light", "tarde": "bright warm afternoon sunlight",
-       "noite": "night scene, soft moonlight, starry sky and warm candle or lamp light"}
+JESUS = ("Jesus Christ (kind serene face, warm brown eyes, shoulder-length wavy brown hair, short neat beard, simple white robe)")
+# identidad de Abrazo del Padre (06/12/2026): "la fe en el día a día" — FOTO realista de la vida real latina, casi sin Jesús, luz de día
+ESTILO = ("photorealistic documentary photograph, real Latin American people, natural skin texture, candid moment, shot on a 50mm lens, "
+          "bright natural daylight, clean fresh colors, warm and hopeful, correct hands and faces, vertical 9:16 composition, no text, "
+          "no letters, no watermark, not a painting, not a drawing, not an illustration")
+LUZ = {"manha": "soft early morning daylight", "tarde": "bright afternoon daylight", "noite": "evening, warm home lights"}
+GUIA = """- Show REAL DAILY LIFE of Latin American families today, matching the prayer: a mother praying quietly in her kitchen, a worker leaving
+  home at dawn, a family praying around the dinner table, a grandmother holding a rosary by the window, a young person praying on a bus,
+  a father hugging his child, hands joined in prayer, a small church with people praying.
+- At most ONE scene shows JESUS (write the word JESUS), always realistic and gentle; all others are real people and places.
+- Scene 1 is a strong, emotional close-up of a real person praying (it becomes the thumbnail)."""
 
 
 def disponivel():
@@ -26,12 +30,8 @@ def cenas(r, n=7):
     """Pede à IA as cenas que combinam com a oração (em inglês, para o Flux)."""
     pedido = f"""This is a Christian prayer video (Spanish). Theme: {r['tema']}. Time of day: {r['periodo']}.
 Prayer text: {r['texto'][:1800]}
-Describe {n} DIFFERENT painting scenes that follow the prayer from start to end. Rules:
-- Exactly {n - 2} scenes show Jesus Christ (write the word JESUS in them): comforting, blessing, praying, walking with people,
-  welcoming with open arms, laying a hand on a shoulder, with families, children, elderly, workers — matching what the prayer says.
-- 2 scenes WITHOUT Jesus: symbolic and calm (e.g. hands praying with light, open door with light, sunrise over fields, a dove,
-  a lit candle, a peaceful home, a calm lake), matching the theme.
-- Scene 1 must be a beautiful close, welcoming portrait of Jesus looking at the viewer (it becomes the thumbnail).
+Describe {n} DIFFERENT realistic photo scenes that follow the prayer from start to end. Rules:
+{GUIA.format(n_j=n - 2)}
 - Reverent and hopeful. No crucifixion, no blood, no sadness exaggerated, no crowds bigger than 6 people.
 - Each scene: one sentence in English, concrete (who, where, action, light).
 - For each scene, "inicio" = the first 3 to 5 words (copied EXACTLY, in Spanish) of the prayer sentence where this scene
