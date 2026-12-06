@@ -17,13 +17,13 @@ BUSCAS_VID = ["family praying", "mother praying", "people praying church", "pray
               "worker morning", "father child", "family hug", "candle prayer", "bible reading", "sunrise clouds", "church light"]
 BUSCAS_IMG = ["family praying", "woman praying", "man praying", "praying hands", "church prayer", "grandmother", "family together",
               "bible", "candle church", "sunrise city"]
-SECOES = [("Apertura", "acogida, presentar la oración, pedir el nombre en los comentarios"),
-          ("Por tu vida", "entregar la vida, el corazón y las preocupaciones a Dios"),
-          ("Por la familia", "protección y unión de la familia, hijos, hogar"),
-          ("Por la salud", "sanidad del cuerpo, de la mente y de las emociones"),
-          ("Por el trabajo y la provisión", "trabajo, cuentas, puertas abiertas"),
-          ("Por la paz", "ansiedad, miedo, la paz que sobrepasa todo entendimiento"),
-          ("Gratitud y bendición final", "agradecer, bendecir, Amén, pedir compartir y suscribirse al canal")]
+SECOES = [("Palabra para comenzar", "leer con tus palabras un salmo corto y conectarlo con la vida diaria; pedir el nombre en los comentarios"),
+          ("Por los que amas", "familia, hijos, padres y los que están lejos"),
+          ("Por tu trabajo y tu pan", "trabajo, cansancio, cuentas y provisión"),
+          ("Por tu salud", "sanidad del cuerpo, descanso y fuerzas"),
+          ("Por tu casa", "paz en el hogar, reconciliación y protección"),
+          ("Por tus sueños", "caminos abiertos, casa propia, nuevas oportunidades"),
+          ("Bendición final", "gratitud, Amén, pedir compartir y suscribirse")]
 
 
 def pixabay(tipo, q, pagina=1):
@@ -116,7 +116,7 @@ def roteiro(rnd):
             "(NUNCA en primera persona como Jesús o Dios). Tono manso, acogedor, reverente; sin promesas absolutas; frases cortas "
             "con pausas (usa puntos suspensivos ...). Sin emojis. Escribe los números con letras.")
     meta = json.loads(gerar(base + f'\nResponde solo en JSON: {{"titulo": "título con el nombre de la oración, hasta 9 palabras, ej.: '
-                                   f"'{nome} Poderosa — 12 Minutos con Dios'\", \"descricao\": \"3 líneas\", "
+                                   f"'{nome} | Ora Conmigo Hoy'\", \"descricao\": \"3 líneas\", "
                                    f'"hashtags": ["#oración", "... 6 en total"]}}', json_saida=True))
     if isinstance(meta, list):
         meta = meta[0] if meta and isinstance(meta[0], dict) else {}
@@ -260,7 +260,7 @@ def main():
                 salvar(EST / "longas.json", reg + [{"data": data, "titulo": existe, "obs": "achada no YouTube"}]); return
         except Exception as e:
             print("AVISO não consegui conferir o YouTube:", e)
-    rnd = random.Random(data)
+    rnd = random.Random(f"{data}-abrazo-es-longa")   # sorteio próprio de cada canal (tema e vídeos diferentes dos outros canais)
     pasta = RAIZ / "saida" / f"longa_{data}"; tmp = pasta / "tmp"; tmp.mkdir(parents=True, exist_ok=True)
     r = roteiro(rnd); r["data"] = data; print("roteiro:", r["titulo"], sum(len(s["texto"].split()) for s in r["secoes"]), "palavras")
     import voz, trilha, profundidade
