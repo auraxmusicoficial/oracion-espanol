@@ -145,6 +145,10 @@ Responde solo en JSON (todo en español):
         pedido += "\nATENCIÓN, rehazlo: " + "; ".join(problemas) + "."
     salvar(EST / "aberturas.json", (aberturas + [" ".join(r.get("texto", "").split()[:10])])[-30:])
     r.update({"tema": x, "nome_oracao": x, "formato": fmt, "periodo": periodo})
+    def _maiuscula(t):
+        t = (t or "").strip(); i = next((k for k, c in enumerate(t) if c.isalpha()), None)
+        return t if i is None else t[:i] + t[i].upper() + t[i + 1:]
+    r["titulo"] = _maiuscula(r.get("titulo")); r["tela_final"] = _maiuscula(r.get("tela_final"))
     r["fim_tela"] = (r.get("tela_final") or "Sigue el canal para mañana").strip(" '\"“”")
     return r
 
