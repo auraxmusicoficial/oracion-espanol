@@ -362,7 +362,7 @@ def main():
     reg.append({"data": data, "video_id": vid, "titulo": r["titulo"], "min": round(dur(video) / 60, 1)})
     salvar(EST / "longas.json", reg)
     subprocess.run("git add estado && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm 'abrazo: longa' "
-                   "&& git pull -q --rebase -X theirs && git push -q", shell=True, cwd=RAIZ)
+                   "&& for i in 1 2 3; do git -c user.name=robo -c user.email=robo@users.noreply.github.com pull -q --rebase -X theirs && git push -q && break; sleep 5; done", shell=True, cwd=RAIZ)
     try:
         from main import avisar
         avisar(f"Abrazo del Padre — oração longa agendada para {HORA}: {r['titulo']} ({dur(video) / 60:.0f} min)")
