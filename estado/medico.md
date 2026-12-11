@@ -1,8 +1,9 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 11/12/2026 02:43 (Brasília)
+Atualizado em 11/12/2026 04:52 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- (nenhum encontrado)
+- 11/12 10:00 — Oración en la mesa del día pesado 🕊️ #oracion #fe #dios
+- 11/12 23:00 — Protección nocturna para tu hogar 🕊️ #oracion #fe #dios
 
 ## O que eu fiz agora
 - nada: estava tudo certo
