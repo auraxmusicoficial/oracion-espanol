@@ -115,9 +115,10 @@ def roteiro(rnd):
             f'Nombre de la oración: "{nome}" (enfoque principal: {tema}). Quien habla es un NARRADOR que ora por la persona '
             "(NUNCA en primera persona como Jesús o Dios). Tono manso, acogedor, reverente; sin promesas absolutas; frases cortas "
             "con pausas (usa puntos suspensivos ...). Sin emojis. Escribe los números con letras.")
-    meta = json.loads(gerar(base + f'\nResponde solo en JSON: {{"titulo": "título con el nombre de la oración, hasta 9 palabras, ej.: '
-                                   f"'{nome} | Ora Conmigo Hoy'\", \"descricao\": \"3 líneas\", "
-                                   f'"hashtags": ["#oración", "... 6 en total"]}}', json_saida=True))
+    recentes = [x.get("titulo", "") for x in ler(EST / "longas.json", [])[-20:]]
+    meta = json.loads(gerar(base + "\n" + "TÍTULO: emocional y directo, que conecte con quien sufre, Y con las palabras que la gente busca en YouTube (ej.: 'oración para dormir', 'oración de la madrugada', 'oración por la familia'); hasta 12 palabras; sin promesas que no se cumplen. Ejemplos del estilo (no copies): 'Oración Para Dormir en Paz | Entrega Todo a Dios Esta Noche', 'Oración Para Quien Está Pasando la Peor Etapa de Su Vida', 'Oración de la Madrugada Para Quien No Puede Dormir', 'Oración Para Cuando la Ansiedad No Te Deja Respirar'. No uses el modelo '| Abrazo del Padre' ni '| Ora Conmigo Hoy'. "
+                            + f"Do not repeat these recent titles: {json.dumps(recentes, ensure_ascii=False)}\n"
+                            + 'Responde solo en JSON: {"titulo": "...", "descricao": "3 líneas", "hashtags": ["#oración", "... 6 en total"]}', json_saida=True))
     if isinstance(meta, list):
         meta = meta[0] if meta and isinstance(meta[0], dict) else {}
     secoes, anterior = [], ""
