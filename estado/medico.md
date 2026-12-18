@@ -1,9 +1,8 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 17/12/2026 20:34 (Brasília)
+Atualizado em 18/12/2026 02:07 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- 17/12 22:00 — Oración Contra el Miedo al Futuro | Encuentra Calma y Confianza
-- 17/12 23:00 — Una luz en la noche oscura 🕊️ #oracion #fe #dios
+- (nenhum encontrado)
 
 ## O que eu fiz agora
 - nada: estava tudo certo
