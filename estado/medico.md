@@ -1,9 +1,8 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 20/12/2026 20:26 (Brasília)
+Atualizado em 21/12/2026 02:22 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- 20/12 22:00 — Oración para Calmar la Ansiedad y Encontrar Paz Interior
-- 20/12 23:00 — Lunes agotador, una oración que alivia 🕊️ #oracion #fe #dios
+- (nenhum encontrado)
 
 ## O que eu fiz agora
 - nada: estava tudo certo
