@@ -1,14 +1,14 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 23/12/2026 08:23 (Brasília)
+Atualizado em 23/12/2026 15:56 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- (nenhum encontrado)
+- 23/12 23:00 — Las heridas que curan sin que lo notes 🕊️ #oracion #fe #dios
 
 ## O que eu fiz agora
-- rodei producao.yml de novo — falta o Short de 23/12 às 10:00 na agenda do YouTube
+- nada: estava tudo certo
 
 ## Observações
-- producao.yml já está rodando ou na fila; não disparei de novo (falta o Short de 23/12 às 23:00 na agenda do YouTube)
+- longa.yml já está rodando ou na fila; não disparei de novo (falta o vídeo longo de 23/12 às 22:00 na agenda do YouTube)
 
 ## Avisos abertos
 - nenhum
