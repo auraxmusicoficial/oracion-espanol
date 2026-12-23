@@ -118,7 +118,7 @@ def main():
     teste = len(sys.argv) > 1 and sys.argv[1] == "teste"
     data = datetime.now(BRT).strftime("%Y-%m-%d")
     feitos, erros = [], []
-    for periodo in (["noite"] if teste else ["manha", "noite"]):   # 2 por dia: menos e melhor
+    for periodo in ["noite"]:   # 23/12/2026: 1 Short por dia (o canal gêmeo em inglês foi removido por "spam": menos e melhor)
         ja = [p for p in ler(EST / "publicacoes.json", []) if p["data"] == data and p["periodo"] == periodo]
         if ja and not teste:
             print("já feito:", periodo); continue

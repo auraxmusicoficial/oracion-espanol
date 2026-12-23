@@ -252,6 +252,8 @@ def main():
     reg = ler(EST / "longas.json", [])
     if not teste and any(x["data"] == data for x in reg):
         print("oração longa de hoje já feita"); return
+    if not teste and datetime.now(BRT).weekday() not in (0, 2, 4):
+        print("23/12/2026: oração longa só segunda, quarta e sexta"); return
     if not teste:   # trava 2: confere direto no YouTube se a longa de hoje já está agendada (outra rodada pode não ter salvo)
         try:
             from youtube import ja_agendado
