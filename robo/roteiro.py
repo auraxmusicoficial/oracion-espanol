@@ -79,12 +79,20 @@ def escolher_tema(periodo):
     fmt = random.choice(fmts)
     base = MOMENTOS if fmt == "momento" else TEMAS_CURTOS
     livres = [x for x in base if x not in usados[-30:]] or base
-    x = random.choice(livres)
+    fortes = [t for t in livres if re.search(r"paz|famil|mam|madre|hij|noche|dormir|descanso|ansiedad|navidad", t, re.I)]
+    x = random.choice(fortes) if fortes and random.random() < 0.6 else random.choice(livres)   # 27/12/2026: paz, família, mãe e noite funcionam mais
     salvar(EST / "temas_usados.json", (usados + [fmt, x])[-80:])
     return fmt, x
 
 
-def criar(periodo="manha", tema=None, palavras=(85, 112)):
+TIT_BUSCA = ("con las palabras que la gente BUSCA en YouTube al inicio (ej.: 'Oración para dormir en paz esta noche', "
+             "'Oración por mis hijos hoy'), de 4 a 9 palabras")
+TIT_SENTIMENTO = ("una frase corta que habla al SENTIMIENTO de quien mira, SIN empezar con 'Oración' (ej.: 'Para quien está sin fuerzas hoy', "
+                  "'Escucha esto antes de dormir', 'Dios vio cada lágrima tuya'), de 4 a 8 palabras")
+
+
+def criar(periodo="manha", tema=None, palavras=(85, 112), estilo_titulo="busca"):
+    """estilo_titulo alterna dia a dia entre 'busca' e 'sentimento' (27/12/2026)."""
     fmt, x = tema if isinstance(tema, tuple) else escolher_tema(periodo)
     quando, _ = PERIODO[periodo]
     cta = random.choice(CTAS[fmt]); gancho = random.choice(GANCHOS)
@@ -97,13 +105,13 @@ Escribe el texto HABLADO con {palavras[0]} a {palavras[1]} palabras (unos 45 seg
 NO repitas estas aperturas recientes: {json.dumps(aberturas[-10:], ensure_ascii=False)}
 El título NO debe parecerse a estos títulos recientes (otra estructura, otras palabras): {json.dumps(recentes, ensure_ascii=False)}
 Responde solo en JSON (todo en español):
-{{"titulo": "de 4 a 9 palabras, específico de ESTE video, con curiosidad o emoción, escrito como lo diría una persona real (sin mayúsculas de clickbait, sin plantilla)",
+{{"titulo": "{TIT_SENTIMENTO if estilo_titulo == "sentimento" else TIT_BUSCA}; específico de ESTE video, como lo diría una persona real (sin mayúsculas de clickbait)",
  "tela_final": "la misma invitación escrita para la pantalla, máximo 6 palabras (ej.: 'Escribe tu momento abajo', 'Guarda este versículo')",
  "versiculo_ref": "SOLO con números, ej.: Salmo 23:1",
  "frase_tela": "la idea principal en máximo 10 palabras, con tus palabras",
  "texto": "texto hablado",
  "descricao": "2 líneas para la descripción",
- "hashtags": ["#oracion", "... de 4 a 6 en total, específicos del tema"]}}"""
+ "hashtags": ["de 4 a 6 hashtags ESPECÍFICOS de este tema y sentimiento, los más importantes primero (ej.: #ansiedad #paz #dormir #familia), variando; puede terminar con #oracion"]}}"""
     for tentativa in range(5):
         r = json.loads(gerar(pedido, sistema=SISTEMA, json_saida=True))
         txt = r.get("texto", "").strip(); low = txt.lower(); tit = r.get("titulo", "")
