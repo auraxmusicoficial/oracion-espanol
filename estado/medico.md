@@ -1,11 +1,11 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 28/12/2026 03:05 (Brasília)
+Atualizado em 28/12/2026 13:27 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- (nenhum encontrado)
+- 28/12 23:00 — Oración para descansar y confiar en dios 🕊️ #descanso #pazinterior
 
 ## O que eu fiz agora
-- nada: estava tudo certo
+- rodei longa.yml de novo — falta o vídeo longo de 28/12 às 22:00 na agenda do YouTube
 
 ## Observações
 - nenhuma
