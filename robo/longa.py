@@ -110,7 +110,7 @@ def aprovar(itens, pasta):
 def roteiro(rnd):
     """Escribe sección por sección (pedir todo de una vez sale demasiado corto)."""
     import roteiro as rt
-    nome, tema = rnd.choice(rt.ORACIONES)
+    nome, tema = rt.especial() or rnd.choice(rt.ORACIONES)
     base = (f'Oración larga del canal cristiano "Abrazo del Padre" (YouTube, ~12 minutos), en español latinoamericano neutro. '
             f'Nombre de la oración: "{nome}" (enfoque principal: {tema}). Quien habla es un NARRADOR que ora por la persona '
             "(NUNCA en primera persona como Jesús o Dios). Tono manso, acogedor, reverente; sin promesas absolutas; frases cortas "

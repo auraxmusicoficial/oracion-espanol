@@ -74,6 +74,8 @@ def _recentes():
 
 
 def escolher_tema(periodo):
+    if especial():
+        return "bencao", especial()[1]
     usados = ler(EST / "temas_usados.json", [])
     fmts = [f for f in FORMATOS if f not in usados[-2:]] or list(FORMATOS)
     fmt = random.choice(fmts)
@@ -164,3 +166,14 @@ Responde solo en JSON (todo en español):
 if __name__ == "__main__":
     import sys
     print(json.dumps(criar(sys.argv[1] if len(sys.argv) > 1 else "manha"), ensure_ascii=False, indent=1))
+
+
+# 30/12/2026: fechas especiales (solo esos días; después vuelve a lo normal solo)
+ESPECIALES = {"12-31": ("Oración de Fin de Año", "agradecer a Dios por todo lo vivido este año, entregarle los dolores y las pérdidas, y despedir el año en paz"),
+              "01-01": ("Oración para Empezar el Año Nuevo", "empezar el año nuevo con fe, paz, amor, alegría, salud, logros y la luz de Dios cada día")}
+
+
+def especial():
+    from datetime import datetime
+    from comum import BRT
+    return ESPECIALES.get(datetime.now(BRT).strftime("%m-%d"))
