@@ -1,14 +1,14 @@
 # Boletim do robô médico — oracion-espanol
-Atualizado em 01/01/2027 09:40 (Brasília)
+Atualizado em 01/01/2027 18:16 (Brasília)
 
 ## Próximos vídeos agendados no YouTube
-- (nenhum encontrado)
+- 01/01 23:00 — Oración para iniciar el año con fe y alegría 🕊️ #nuevoaño #paz
 
 ## O que eu fiz agora
-- rodei producao.yml de novo — falta o Short de 01/01 às 23:00 na agenda do YouTube
+- rodei longa.yml de novo — falta o vídeo longo de 01/01 às 22:00 na agenda do YouTube
 
 ## Observações
 - nenhuma
 
 ## Avisos abertos
-- nenhum
+- 🟠 Erro novo no robô

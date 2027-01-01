@@ -1,19 +1,27 @@
 {
  "dia": "2027-01-01",
  "despachos": {
-  "producao.yml": 1
+  "producao.yml": 1,
+  "longa.yml": 1
  },
  "tratados": [
-  51824783847
+  51824783847,
+  53184059759
  ],
  "faltando": {
-  "falta:Short:2027-01-02T02:00:00+00:00": "2027-01-01T12:40:01.467447+00:00"
+  "falta:vídeo longo:2027-01-02T01:00:00+00:00": "2027-01-01T21:16:49.505719+00:00"
  },
  "assinaturas": {
   "falha:longa.yml": {
    "sig": "}",
-   "vezes": 1
+   "vezes": 2,
+   "aviso": [
+    "🟠 Erro novo no robô",
+    "A etapa **Produzir** de `longa.yml` falhou duas vezes seguidas com o mesmo erro.\n\n**1) O que aconteceu**  \nA etapa **Produzir** falhou porque o GitHub Actions tentou fazer uma ação que só usuários com permissão de administrador do repositório podem executar.\n\n**2) Causa mais provável**  \nA conta (ou o token) que o workflow está usando não tem **rights de admin** no repositório `oracion-espanol`. Por isso o GitHub retornou o erro 403 “Must have admin rights to Repository”.\n\n**3) Como resolver**  \n\n- **Se Felipe puder usar o celular (navegador ou app do GitHub):**  \n  1. Abra o repositório no GitHub.  \n  2. Toque em **Settings** (⚙️).  \n  3. Em **Manage access**, verifique quem está listado como *Owner* ou *Admin*.  \n  4. Se a conta que executa o workflow (geralmente o seu usuário ou um *personal access token*) não estiver como admin, peça a quem tem permissão de admin para adicioná‑la ou para mudar o token para um com permissão de admin.  \n  5. Caso ele mesmo seja o dono, basta garantir que ele esteja na lista como **Owner** (isso já dá admin).  \n\n- **Se precisar mudar o token no código:**  \n  O workflow usa um secret (ex.: `GH_TOKEN`). Esse token precisa ter a permissão **repo** + **admin:org**.  \n  **Precisa de ajuste no código: leve este aviso ao Claude**.  \n\nEm resumo: o problema não se resolve sozinho; é necessário conceder direitos de admin ao usuário ou token que o workflow usa. Felipe pode fazer isso direto pelo celular nas configurações de acesso do repositório.\n\n— Rodada: https://github.com/auraxmusicoficial/oracion-espanol/actions/runs/53184059759"
+   ]
   }
  },
- "alertados": {}
+ "alertados": {
+  "falha:longa.yml": "2027-01-01T21:16:51.272734+00:00"
+ }
 }
