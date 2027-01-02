@@ -1,14 +1,15 @@
 {
- "dia": "2027-01-01",
+ "dia": "2027-01-02",
  "despachos": {
-  "producao.yml": 1,
-  "longa.yml": 1
+  "producao.yml": 1
  },
  "tratados": [
   51824783847,
   53184059759
  ],
- "faltando": {},
+ "faltando": {
+  "falta:Short:2027-01-03T02:00:00+00:00": "2027-01-02T11:21:20.114492+00:00"
+ },
  "assinaturas": {
   "falha:longa.yml": {
    "sig": "}",
