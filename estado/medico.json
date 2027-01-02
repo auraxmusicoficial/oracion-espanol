@@ -8,9 +8,7 @@
   51824783847,
   53184059759
  ],
- "faltando": {
-  "falta:vídeo longo:2027-01-02T01:00:00+00:00": "2027-01-01T21:16:49.505719+00:00"
- },
+ "faltando": {},
  "assinaturas": {
   "falha:longa.yml": {
    "sig": "}",
@@ -21,7 +19,5 @@
    ]
   }
  },
- "alertados": {
-  "falha:longa.yml": "2027-01-01T21:16:51.272734+00:00"
- }
+ "alertados": {}
 }
